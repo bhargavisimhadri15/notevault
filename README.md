@@ -203,3 +203,7 @@ In backend environment variables, set:
 ```env
 FRONTEND_URL=https://your-netlify-site.netlify.app
 ```
+
+## Backend Deploy
+
+For Render/Railway backend setup, see `DEPLOYMENT.md`.
