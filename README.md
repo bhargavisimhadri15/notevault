@@ -173,3 +173,33 @@ default, red, orange, yellow, green, teal, blue, purple, pink, brown
 - Rate limiting (100 req/15 min)
 - Input validation and sanitization
 - User-scoped data (users can only access their own notes)
+
+## Netlify Deployment (Frontend)
+
+This repo is configured for Netlify with `netlify.toml`:
+- Base directory: `frontend`
+- Build command: `npm run build`
+- Publish directory: `frontend/build`
+- SPA redirect: `/* -> /index.html`
+
+### Required Netlify Environment Variable
+
+Set this in Netlify Site Settings -> Environment Variables:
+
+```env
+REACT_APP_API_URL=https://your-backend-domain.com/api
+```
+
+Example:
+
+```env
+REACT_APP_API_URL=https://notevault-api.onrender.com/api
+```
+
+### Backend CORS Reminder
+
+In backend environment variables, set:
+
+```env
+FRONTEND_URL=https://your-netlify-site.netlify.app
+```
