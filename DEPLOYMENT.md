@@ -4,10 +4,9 @@
 
 1. Open Vercel and click **New Project**.
 2. Import your GitHub repo.
-3. In **Configure Project** set:
-   - **Root Directory**: `frontend`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `build`
+3. In **Configure Project** either:
+   - Set **Root Directory**: `frontend` (recommended), or
+   - Keep repo root (the repo includes a root `vercel.json` that builds/deploys `frontend`)
 4. Add environment variable:
    - `REACT_APP_API_URL=https://<your-backend-domain>/api`
 5. Deploy. Your frontend URL will be:
