@@ -1,11 +1,19 @@
 import axios from 'axios';
 
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE =
+  process.env.REACT_APP_API_URL ||
+  process.env.REACT_APP_API_BASE ||
+  '/api';
 
 const api = axios.create({
   baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json' }
 });
+
+const looksLikeHtml = (value) => (
+  typeof value === 'string' &&
+  /<!doctype html|<html[\s>]/i.test(value)
+);
 
 // Attach token to every request
 api.interceptors.request.use((config) => {
@@ -14,9 +22,20 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401
+// Detect misconfigured API + handle 401
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const contentType = response.headers?.['content-type'];
+    if (looksLikeHtml(response.data) || (typeof contentType === 'string' && contentType.includes('text/html'))) {
+      const err = new Error(
+        'API misconfigured: received HTML instead of JSON. Set REACT_APP_API_URL to your backend URL ending with /api.'
+      );
+      err.code = 'API_HTML_RESPONSE';
+      err.response = response;
+      return Promise.reject(err);
+    }
+    return response;
+  },
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('token');

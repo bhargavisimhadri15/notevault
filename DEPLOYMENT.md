@@ -1,5 +1,20 @@
 # Deployment Guide
 
+## Frontend Option: Vercel
+
+1. Open Vercel and click **New Project**.
+2. Import your GitHub repo.
+3. In **Configure Project** set:
+   - **Root Directory**: `frontend`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `build`
+4. Add environment variable:
+   - `REACT_APP_API_URL=https://<your-backend-domain>/api`
+5. Deploy. Your frontend URL will be:
+   - `https://<project>.vercel.app`
+
+If you use React Router routes (SPA), the repo includes `frontend/vercel.json` for rewrites.
+
 ## Backend Option 1: Render
 
 1. Open `https://dashboard.render.com/blueprints`.
@@ -41,4 +56,3 @@ REACT_APP_API_URL=https://<your-backend-domain>/api
 ```
 
 Then trigger a Netlify redeploy.
-

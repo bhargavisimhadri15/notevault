@@ -7,8 +7,9 @@ const { protect } = require('../middleware/auth');
 const router = express.Router();
 
 const generateToken = (id) => {
+  const expiresIn = (process.env.JWT_EXPIRE || '7d').trim();
   return jwt.sign({ id }, process.env.JWT_SECRET || 'fallback_secret', {
-    expiresIn: process.env.JWT_EXPIRE || '7d'
+    expiresIn
   });
 };
 
@@ -46,7 +47,9 @@ router.post('/register', [
     });
   } catch (err) {
     console.error('Register error:', err);
-    res.status(500).json({ error: 'Server error during registration' });
+    const payload = { error: 'Server error during registration' };
+    if (process.env.NODE_ENV !== 'production') payload.detail = err.message;
+    res.status(500).json(payload);
   }
 });
 
@@ -87,7 +90,9 @@ router.post('/login', [
     });
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ error: 'Server error during login' });
+    const payload = { error: 'Server error during login' };
+    if (process.env.NODE_ENV !== 'production') payload.detail = err.message;
+    res.status(500).json(payload);
   }
 });
 

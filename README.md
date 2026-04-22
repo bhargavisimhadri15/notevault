@@ -204,6 +204,21 @@ In backend environment variables, set:
 FRONTEND_URL=https://your-netlify-site.netlify.app
 ```
 
+## Vercel Deployment (Frontend)
+
+Vercel settings:
+- Root Directory: `frontend`
+- Build Command: `npm run build`
+- Output Directory: `build`
+
+Set this environment variable in Vercel:
+
+```env
+REACT_APP_API_URL=https://your-backend-domain.com/api
+```
+
+SPA routing is handled via `frontend/vercel.json`.
+
 ## Backend Deploy
 
 For Render/Railway backend setup, see `DEPLOYMENT.md`.

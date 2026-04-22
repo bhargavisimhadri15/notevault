@@ -14,7 +14,10 @@ export const AuthProvider = ({ children }) => {
       setUser(JSON.parse(savedUser));
       // Verify token is still valid
       authAPI.getMe()
-        .then(({ data }) => setUser(data.user))
+        .then(({ data }) => {
+          if (!data?.user) throw new Error('Invalid session response');
+          setUser(data.user);
+        })
         .catch(() => {
           localStorage.removeItem('token');
           localStorage.removeItem('user');
@@ -28,6 +31,11 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback(async (email, password) => {
     const { data } = await authAPI.login({ email, password });
+    if (!data?.token || !data?.user) {
+      const err = new Error(data?.error || 'Login failed: invalid API response');
+      err.code = 'INVALID_AUTH_RESPONSE';
+      throw err;
+    }
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);
@@ -36,6 +44,11 @@ export const AuthProvider = ({ children }) => {
 
   const register = useCallback(async (name, email, password) => {
     const { data } = await authAPI.register({ name, email, password });
+    if (!data?.token || !data?.user) {
+      const err = new Error(data?.error || 'Registration failed: invalid API response');
+      err.code = 'INVALID_AUTH_RESPONSE';
+      throw err;
+    }
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);

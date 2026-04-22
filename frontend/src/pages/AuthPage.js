@@ -23,7 +23,7 @@ const AuthPage = () => {
       }
       navigate('/');
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Authentication failed');
+      toast.error(err.response?.data?.error || err.message || 'Authentication failed');
     } finally {
       setLoading(false);
     }
@@ -119,7 +119,6 @@ const AuthPage = () => {
           </p>
         </div>
 
-        <p className="auth-demo">Demo: demo@notevault.com / password123</p>
       </div>
     </div>
   );
